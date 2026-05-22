@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reagendar — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a th:href="@{/admin}" class="sidebar-brand">
+    <div class="brand-logo"><svg class="icon" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+    <div class="brand-label">
+      <span class="brand-name">AutoCare</span>
+      <span class="brand-sub">Painel do Gestor</span>
+    </div>
+  </a>
+  <ul class="sidebar-nav" style="margin-top:1rem;">
+    <li><a th:href="@{/admin/agenda}" class="active"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Agenda</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <a th:href="@{/logout}" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sair</a>
+  </div>
+</aside>
+
+<div class="topbar"><span class="topbar-title"><svg class="icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Reagendar</span></div>
+
+<div class="page-wrapper">
+  <div class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Reagendar Atendimento</h1>
+      <a th:href="@{/admin/agenda}" class="btn btn-outline"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Voltar</a>
+    </div>
+
+    <div th:if="${ag != null}" class="card" style="max-width:500px;">
+      <div class="card-header">
+        <span class="card-title" th:text="${ag.nomeTipoServico}">Serviço</span>
+        <span class="badge badge-amber" th:text="${ag.statusLabel}">Pendente</span>
+      </div>
+      <div class="card-body">
+        <p class="text-muted text-sm" style="margin-bottom:1rem;">
+          Cliente: <strong th:text="${ag.nomeCliente}">—</strong> |
+          Placa: <span class="plate-tag" th:text="${ag.placaVeiculo}">—</span>
+        </p>
+        <form method="post" th:action="@{/admin/agendamentos/{id}/reagendar(id=${ag.id})}">
+          <div class="form-group">
+            <label class="form-label">Nova Data</label>
+            <input type="date" name="data" class="form-control"
+                   th:value="${ag.dataServico}" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Novo Horário</label>
+            <select name="hora" class="form-control" required>
+              <option th:each="h : ${horariosDisponiveis}"
+                      th:value="${h}" th:text="${h}">08:00</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Observações</label>
+            <textarea name="observacoes" class="form-control" rows="2"
+                      th:text="${ag.observacoes}" placeholder="Opcional..."></textarea>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Reagendar</button>
+            <a th:href="@{/admin/agenda}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

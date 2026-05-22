@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Novo Agendamento — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a th:href="@{/cliente/area}" class="sidebar-brand">
+    <div class="brand-logo"><svg class="icon icon-lg" viewBox="0 0 24 24" style="color:#fff"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+    <div class="brand-label"><span class="brand-name">AutoCare</span><span class="brand-sub">Área do Cliente</span></div>
+  </a>
+  <span class="sidebar-section">Menu</span>
+  <ul class="sidebar-nav">
+    <li><a th:href="@{/cliente/area}"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Início</a></li>
+    <li><a th:href="@{/cliente/agendar}" class="active"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Novo Agendamento</a></li>
+    <li><a th:href="@{/cliente/agendamentos}"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>Meus Agendamentos</a></li>
+    <li><a th:href="@{/cliente/perfil}"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Meu Perfil</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <a th:href="@{/logout}" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;gap:.5rem;">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair
+    </a>
+  </div>
+</aside>
+
+<div class="topbar">
+  <span class="topbar-title">
+    <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    Novo Agendamento
+  </span>
+</div>
+
+<div class="page-wrapper">
+  <div class="main-content">
+
+    <div th:if="${erro}" class="alert alert-error">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <span th:text="${erro}"></span>
+    </div>
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Novo Agendamento</h1>
+        <p class="page-subtitle">Escolha o serviço, data e horário disponível</p>
+      </div>
+    </div>
+
+    <div class="card" style="max-width:600px;">
+      <div class="card-body">
+        <form method="post" th:action="@{/cliente/agendar}" id="formAgendar">
+
+          <div class="form-group">
+            <label class="form-label">Tipo de Serviço</label>
+            <select name="tipoServicoId" class="form-control" required>
+              <option value="" disabled selected>Selecione um serviço...</option>
+              <option th:each="s : ${servicos}"
+                      th:value="${s.id}"
+                      th:text="${s.nome + ' — ' + s.precoFormatado + ' (' + s.duracaoMinutos + ' min)'}">Serviço</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Placa do Veículo</label>
+            <input type="text" name="placaVeiculo" class="form-control"
+                   placeholder="Ex.: ABC-1234" maxlength="8" style="text-transform:uppercase;"
+                   th:value="${#lists.isEmpty(cliente.placas) ? '' : cliente.placas[0]}" required/>
+            <span class="form-hint" th:if="${!#lists.isEmpty(cliente.placas)}">
+              Placas cadastradas:
+              <span th:each="p : ${cliente.placas}" class="plate-tag" th:text="${p}">—</span>
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Data do Serviço</label>
+            <input type="date" id="dataSel" class="form-control"
+                   th:value="${dataSelecionada}"
+                   th:min="${minData}"
+                   onchange="buscarHorarios(this.value)"/>
+            <span class="form-hint">Selecione a data para ver os horários disponíveis abaixo.</span>
+          </div>
+
+          <!-- Hidden field com a data real para o submit -->
+          <input type="hidden" name="data" id="dataHidden" th:value="${dataSelecionada}"/>
+          <!-- Hidden que recebe o horário selecionado pelo grid -->
+          <input type="hidden" name="hora" id="horaHidden" required/>
+
+          <div class="form-group">
+            <label class="form-label">Horário</label>
+
+            <!-- Legenda -->
+            <div style="display:flex;gap:1rem;margin-bottom:.75rem;font-size:.78rem;color:var(--text-muted);">
+              <span style="display:flex;align-items:center;gap:.35rem;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--surface-2);border:1px solid var(--border);display:inline-block;"></span>
+                Disponível
+              </span>
+              <span style="display:flex;align-items:center;gap:.35rem;">
+                <span style="width:12px;height:12px;border-radius:3px;background:var(--orange);display:inline-block;"></span>
+                Selecionado
+              </span>
+              <span style="display:flex;align-items:center;gap:.35rem;">
+                <span style="width:12px;height:12px;border-radius:3px;background:rgba(244,63,94,.15);border:1px solid rgba(244,63,94,.35);display:inline-block;"></span>
+                Ocupado
+              </span>
+            </div>
+
+            <div class="slot-grid" id="slotGrid">
+              <th:block th:each="slot : ${slots}">
+                <button type="button"
+                        th:class="${slot.getOcupado()} ? 'slot-btn slot-ocupado' : 'slot-btn'"
+                        th:attr="data-hora=${slot.horaFormatada}"
+                        th:onclick="${slot.getOcupado()} ? 'return false' : 'selecionarHorario(this)'">
+                  <span th:text="${slot.horaFormatada}">08:00</span>
+                  <span class="slot-sub" th:if="${slot.getOcupado()}">ocupado</span>
+                </button>
+              </th:block>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Observações (opcional)</label>
+            <textarea name="observacoes" class="form-control" rows="3"
+                      placeholder="Alguma informação adicional sobre o veículo ou serviço..."></textarea>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="btnConfirmar" disabled
+                    onclick="return validarHorario()">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              Confirmar Agendamento
+            </button>
+            <a th:href="@{/cliente/area}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function buscarHorarios(data) {
+  document.getElementById('dataHidden').value = data;
+  window.location.href = '/cliente/agendar?data=' + data;
+}
+
+function selecionarHorario(btn) {
+  // Desmarcar todos
+  document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('selected'));
+  // Marcar o clicado
+  btn.classList.add('selected');
+  document.getElementById('horaHidden').value = btn.getAttribute('data-hora');
+  document.getElementById('btnConfirmar').disabled = false;
+}
+
+function validarHorario() {
+  if (!document.getElementById('horaHidden').value) {
+    alert('Selecione um horário antes de confirmar.');
+    return false;
+  }
+  return true;
+}
+</script>
+</body>
+</html>

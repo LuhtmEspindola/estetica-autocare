@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Meus Agendamentos — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a th:href="@{/cliente/area}" class="sidebar-brand">
+    <div class="brand-logo"><svg class="icon" viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+    <div class="brand-label">
+      <span class="brand-name">AutoCare</span>
+      <span class="brand-sub">Área do Cliente</span>
+    </div>
+  </a>
+  <ul class="sidebar-nav" style="margin-top:1rem;">
+    <li><a th:href="@{/cliente/area}"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Início</a></li>
+    <li><a th:href="@{/cliente/agendar}"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>Novo Agendamento</a></li>
+    <li><a th:href="@{/cliente/agendamentos}" class="active"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></span>Meus Agendamentos</a></li>
+    <li><a th:href="@{/cliente/perfil}"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Meu Perfil</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <a th:href="@{/logout}" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;"><svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Sair</a>
+  </div>
+</aside>
+
+<div class="topbar"><span class="topbar-title"><svg class="icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Meus Agendamentos</span></div>
+
+<div class="page-wrapper">
+  <div class="main-content">
+
+    <div th:if="${mensagem}" class="alert alert-success"><svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <span th:text="${mensagem}"></span></div>
+    <div th:if="${erro}"     class="alert alert-error"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> <span th:text="${erro}"></span></div>
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Meus Agendamentos</h1>
+        <p class="page-subtitle">Histórico e agendamentos futuros</p>
+      </div>
+      <a th:href="@{/cliente/agendar}" class="btn btn-primary"><svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Novo Agendamento</a>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Hora</th>
+            <th>Serviço</th>
+            <th>Placa</th>
+            <th>Valor</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:if="${#lists.isEmpty(agendamentos)}">
+            <td colspan="7" style="text-align:center;color:var(--text-muted);padding:3rem;">
+              <svg class="icon icon-xl" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg> Você ainda não fez nenhum agendamento.
+              <br/><br/>
+              <a th:href="@{/cliente/agendar}" class="btn btn-primary btn-sm">Agendar agora</a>
+            </td>
+          </tr>
+          <tr th:each="ag : ${agendamentos}">
+            <td th:text="${ag.dataFormatada}">—</td>
+            <td style="font-weight:700;" th:text="${ag.horaFormatada}">—</td>
+            <td th:text="${ag.nomeTipoServico}">—</td>
+            <td><span class="plate-tag" th:text="${ag.placaVeiculo}">—</span></td>
+            <td style="font-weight:600;color:var(--orange);" th:text="${ag.valorFormatado}">—</td>
+            <td><span class="badge" th:classappend="${ag.statusBadge}" th:text="${ag.statusLabel}">—</span></td>
+            <td>
+              <div class="btn-group">
+                <a th:href="@{/cliente/agendamento/{id}(id=${ag.id})}"
+                   class="btn btn-outline btn-sm"><svg class="icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Detalhes</a>
+
+                <a th:if="${ag.podeEditar()}"
+                   th:href="@{/cliente/agendamento/{id}/editar(id=${ag.id})}"
+                   class="btn btn-warning btn-sm"><svg class="icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Editar</a>
+
+                <form th:if="${ag.podeCancelar()}" method="post"
+                      th:action="@{/cliente/agendamento/{id}/cancelar(id=${ag.id})}"
+                      onsubmit="return confirm('Tem certeza que deseja cancelar este agendamento?')">
+                  <input type="hidden" name="motivo" value="Cancelado pelo cliente."/>
+                  <button class="btn btn-danger btn-sm"><svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Cancelar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

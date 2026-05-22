@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AutoCare — Estética Automotiva</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="navbar-brand">
+    <div class="navbar-logo">
+      <svg class="icon" viewBox="0 0 24 24" style="color:#fff"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+    </div>
+    AutoCare
+  </a>
+  <div class="navbar-actions">
+    <a th:href="@{/login}"   class="btn btn-outline btn-sm">Entrar</a>
+    <a th:href="@{/cadastro}" class="btn btn-primary btn-sm">Criar Conta</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="section-label">Estética Automotiva Premium</div>
+    <h1 class="hero-title">Seu carro merece<br/><span>o melhor cuidado</span></h1>
+    <p class="hero-sub">Agende online em segundos. Escolha o horário ideal e deixe seu veículo nas mãos de quem entende de estética automotiva.</p>
+    <div class="hero-actions">
+      <a th:href="@{/cadastro}" class="btn btn-primary">Agendar Agora</a>
+      <a href="#servicos"        class="btn btn-outline">Ver Serviços</a>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="services-section">
+  <div class="section-label">O Que Oferecemos</div>
+  <h2 class="section-title">Nossos Serviços</h2>
+  <div class="services-grid">
+    <div th:each="s : ${servicos}" class="service-card">
+      <div class="service-icon">
+        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 3L9.5 8.5 3 9.27l4.5 4.38L6.18 21 12 17.77 17.82 21l-1.32-7.35L21 9.27l-6.5-.77L12 3z"/></svg>
+      </div>
+      <div class="service-name" th:text="${s.nome}">Serviço</div>
+      <div class="service-desc" th:text="${s.descricao}">Descrição</div>
+      <div class="service-price" th:text="${s.precoFormatado}">R$ 0,00</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;">
+    <a th:href="@{/cadastro}" class="btn btn-primary">Criar conta e agendar</a>
+  </div>
+</section>
+
+<footer style="background:var(--surface);border-top:1px solid var(--border);padding:2rem;text-align:center;color:var(--text-muted);font-size:.8rem;">
+  <p>© 2026 AutoCare Estética Automotiva — Desenvolvido por Luiza Helena. Todos os direitos reservados.</p>
+  <p style="margin-top:.4rem;">Em conformidade com a <strong style="color:var(--text)">Lei Geral de Proteção de Dados (LGPD)</strong> — Lei nº 13.709/2018.</p>
+</footer>
+</body>
+</html>

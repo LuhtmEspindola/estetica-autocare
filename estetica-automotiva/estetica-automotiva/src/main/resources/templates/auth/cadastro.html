@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Criar Conta — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card" style="max-width:520px;">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <svg class="icon icon-xl" viewBox="0 0 24 24" style="color:#fff"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      </div>
+      <h1 class="auth-title">Criar Conta</h1>
+      <p class="auth-sub">Cadastre-se para agendar seus serviços</p>
+    </div>
+
+    <div th:if="${erro}" class="alert alert-error">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <span th:text="${erro}"></span>
+    </div>
+
+    <form method="post" th:action="@{/cadastro}">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nome Completo</label>
+          <input type="text" name="nome" class="form-control" placeholder="Seu nome completo" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefone</label>
+          <input type="tel" name="telefone" class="form-control" placeholder="(11) 99999-9999" required/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" name="email" class="form-control" placeholder="seu@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CPF</label>
+          <input type="text" name="cpf" class="form-control" placeholder="000.000.000-00" required maxlength="14"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" name="senha" class="form-control" placeholder="Mínimo 6 caracteres" required minlength="6"/>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1.2rem;">
+        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;display:flex;align-items:center;gap:.4rem;">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Proteção de Dados — LGPD
+        </p>
+        <p style="font-size:.8rem;color:var(--text-muted);line-height:1.6;margin-bottom:.75rem;">
+          Seus dados pessoais serão utilizados <strong style="color:var(--text)">exclusivamente</strong>
+          para gerenciamento de agendamentos. Não compartilhamos seus dados com terceiros.
+        </p>
+        <div class="form-check">
+          <input type="checkbox" id="lgpd" name="consentimentoLgpd" value="true" required/>
+          <label for="lgpd">
+            Li e concordo com os <a href="#">Termos de Uso</a> e a
+            <a href="#">Política de Privacidade</a>, consentindo com o tratamento
+            dos meus dados conforme a <strong>LGPD (Lei nº 13.709/2018)</strong>.
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.75rem;">
+        Criar Conta
+      </button>
+    </form>
+
+    <div class="auth-footer">Já tem conta? <a th:href="@{/login}">Fazer login</a></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Erro — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card" style="text-align:center;">
+
+    <!-- Ícone de erro -->
+    <div style="margin-bottom:1.25rem;display:flex;justify-content:center;color:var(--rose);">
+      <svg style="width:48px;height:48px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"
+           viewBox="0 0 24 24">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+
+    <!-- Título: usa ${erro} do GlobalExceptionHandler OU ${message} do Spring -->
+    <h1 class="auth-title">
+      <span th:if="${status == 403 or codigo == 403}">Acesso Negado</span>
+      <span th:if="${status == 404 or codigo == 404}">Página Não Encontrada</span>
+      <span th:if="${status != 403 and status != 404 and codigo != 403 and codigo != 404}">Ocorreu um Erro</span>
+    </h1>
+
+    <!-- Mensagem de detalhe -->
+    <p class="auth-sub" style="margin-bottom:1.5rem;">
+      <!-- Mensagem do GlobalExceptionHandler -->
+      <span th:if="${erro != null}" th:text="${erro}"></span>
+      <!-- Mensagem padrão do Spring Boot -->
+      <span th:if="${erro == null and message != null}" th:text="${message}"></span>
+      <!-- Fallback genérico -->
+      <span th:if="${erro == null and message == null}">
+        Algo deu errado. Tente novamente ou volte à página anterior.
+      </span>
+    </p>
+
+    <div class="btn-group" style="justify-content:center;">
+      <a href="javascript:history.back()" class="btn btn-primary">← Voltar</a>
+      <a href="/" class="btn btn-outline">Página Inicial</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

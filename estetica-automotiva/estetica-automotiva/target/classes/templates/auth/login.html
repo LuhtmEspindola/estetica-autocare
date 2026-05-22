@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">
+        <svg class="icon icon-xl" viewBox="0 0 24 24" style="color:#fff"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      </div>
+      <h1 class="auth-title">AutoCare</h1>
+      <p class="auth-sub">Entre com sua conta para acessar</p>
+    </div>
+
+    <div th:if="${mensagem}" class="alert alert-success">
+      <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      <span th:text="${mensagem}"></span>
+    </div>
+    <div th:if="${erro}" class="alert alert-error">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <span th:text="${erro}"></span>
+    </div>
+
+    <form method="post" th:action="@{/login}">
+      <div class="form-group">
+        <label class="form-label">E-mail</label>
+        <input type="email" name="email" class="form-control" placeholder="seu@email.com" required autofocus/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Senha</label>
+        <input type="password" name="senha" class="form-control" placeholder="••••••••" required/>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.75rem;">
+        Entrar
+      </button>
+    </form>
+
+    <div class="auth-footer">Não tem conta? <a th:href="@{/cadastro}">Criar conta grátis</a></div>
+    <div class="auth-footer" style="margin-top:.5rem;">
+      <a th:href="@{/}" style="color:var(--text-muted);">← Voltar ao site</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

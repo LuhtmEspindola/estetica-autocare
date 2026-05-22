@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Funcionário — AutoCare</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a th:href="@{/admin}" class="sidebar-brand">
+    <div class="brand-logo"><svg class="icon icon-lg" viewBox="0 0 24 24" style="color:#fff"><path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v9a2 2 0 0 1-2 2h-2"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div>
+    <div class="brand-label"><span class="brand-name">AutoCare</span><span class="brand-sub">Painel do Gestor</span></div>
+  </a>
+  <span class="sidebar-section">Gestão</span>
+  <ul class="sidebar-nav">
+    <li><a th:href="@{/admin/funcionarios}" class="active"><span class="nav-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Funcionários</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <a th:href="@{/logout}" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;gap:.5rem;">
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair
+    </a>
+  </div>
+</aside>
+
+<div class="topbar">
+  <span class="topbar-title">
+    <svg class="icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span th:text="${funcionario != null ? 'Editar Funcionário' : 'Novo Funcionário'}">Funcionário</span>
+  </span>
+</div>
+
+<div class="page-wrapper">
+  <div class="main-content">
+
+    <div th:if="${erro}" class="alert alert-error">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      <span th:text="${erro}"></span>
+    </div>
+
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" th:text="${funcionario != null ? 'Editar Funcionário' : 'Novo Funcionário'}">Funcionário</h1>
+      </div>
+      <a th:href="@{/admin/funcionarios}" class="btn btn-outline">
+        <svg class="icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Voltar
+      </a>
+    </div>
+
+    <div class="card" style="max-width:560px;">
+      <div class="card-body">
+        <form method="post"
+              th:action="${funcionario != null} ? @{/admin/funcionarios/{id}/editar(id=${funcionario.id})} : @{/admin/funcionarios/novo}">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nome Completo</label>
+              <input type="text" name="nome" class="form-control" placeholder="Nome do funcionário"
+                     th:value="${funcionario != null ? funcionario.nome : ''}" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cargo / Especialidade</label>
+              <input type="text" name="cargo" class="form-control" placeholder="Ex.: Lavador, Detalhador"
+                     th:value="${funcionario != null ? funcionario.cargo : ''}" required/>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Telefone</label>
+              <input type="tel" name="telefone" class="form-control" placeholder="(11) 99999-9999"
+                     th:value="${funcionario != null ? funcionario.telefone : ''}"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input type="email" name="email" class="form-control" placeholder="funcionario@email.com"
+                     th:value="${funcionario != null ? funcionario.email : ''}"
+                     th:readonly="${funcionario != null}"
+                     th:style="${funcionario != null} ? 'opacity:.6;cursor:not-allowed;' : ''"
+                     th:if="${funcionario == null}" required/>
+              <input type="text" class="form-control" th:if="${funcionario != null}"
+                     th:value="${funcionario.email}" disabled style="opacity:.6;cursor:not-allowed;"/>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" th:if="${funcionario != null}">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Salvar Alterações
+            </button>
+            <button type="submit" class="btn btn-primary" th:unless="${funcionario != null}">
+              <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Cadastrar Funcionário
+            </button>
+            <a th:href="@{/admin/funcionarios}" class="btn btn-outline">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
